@@ -36,7 +36,7 @@ services:
             retries: 12
 
     schema-registry:
-        image: ${SCHEMA_REGISTRY_IMAGE:-confluentinc/cp-schema-registry:8.3.3}
+        image: ${SCHEMA_REGISTRY_IMAGE:-confluentinc/cp-schema-registry:8.4.1}
         security_opt:
             - no-new-privileges:true
         depends_on:
