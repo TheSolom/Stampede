@@ -1,0 +1,140 @@
+# Core infrastructure. Profiles: obs (Grafana stack), chaos (Toxiproxy).
+# Run with: task up | task up:obs | task up:chaos
+name: stampede
+
+services:
+    kafka:
+        image: ${KAFKA_IMAGE:-apache/kafka:4.4.0}
+        hostname: kafka
+        security_opt:
+            - no-new-privileges:true
+        ports:
+            - '127.0.0.1:29092:29092'
+        environment:
+            KAFKA_NODE_ID: 1
+            KAFKA_PROCESS_ROLES: broker,controller
+            KAFKA_LISTENERS: INTERNAL://:9092,EXTERNAL://:29092,CONTROLLER://:9093
+            KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:29092
+            KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+            KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+            KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+            KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+            KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+            KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+            KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+            KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+            KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'false' # topics come from platform/kafka/create-topics.sh
+        mem_limit: 1g
+        healthcheck:
+            test:
+                [
+                    'CMD-SHELL',
+                    '/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1',
+                ]
+            interval: 10s
+            timeout: 10s
+            retries: 12
+
+    schema-registry:
+        image: ${SCHEMA_REGISTRY_IMAGE:-confluentinc/cp-schema-registry:8.3.3}
+        security_opt:
+            - no-new-privileges:true
+        depends_on:
+            kafka:
+                condition: service_healthy
+        ports:
+            - '127.0.0.1:8081:8081'
+        environment:
+            SCHEMA_REGISTRY_HOST_NAME: schema-registry
+            SCHEMA_REGISTRY_LISTENERS: http://0.0.0.0:8081
+            SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: kafka:9092
+        mem_limit: 512m
+        healthcheck:
+            test: ['CMD-SHELL', 'curl -sf http://localhost:8081/subjects > /dev/null']
+            interval: 10s
+            timeout: 10s
+            retries: 12
+
+    kafka-ui:
+        image: ${KAFKA_UI_IMAGE:-provectuslabs/kafka-ui:latest}
+        security_opt:
+            - no-new-privileges:true
+        depends_on:
+            kafka:
+                condition: service_healthy
+            schema-registry:
+                condition: service_healthy
+        ports:
+            - '127.0.0.1:8080:8080'
+        environment:
+            KAFKA_CLUSTERS_0_NAME: local
+            KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+            KAFKA_CLUSTERS_0_SCHEMAREGISTRY: http://schema-registry:8081
+        mem_limit: 512m
+
+    postgres:
+        image: ${POSTGRES_IMAGE:-postgres:19}
+        security_opt:
+            - no-new-privileges:true
+        command:
+            [
+                'postgres',
+                '-c',
+                'wal_level=logical',
+                '-c',
+                'max_replication_slots=10',
+                '-c',
+                'max_wal_senders=10',
+            ]
+        ports:
+            - '127.0.0.1:5432:5432'
+        environment:
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+        volumes:
+            - ./init-databases.sql:/docker-entrypoint-initdb.d/init-databases.sql:ro
+            - postgres_data:/var/lib/postgresql
+        mem_limit: 512m
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready -U postgres']
+            interval: 5s
+            timeout: 5s
+            retries: 12
+
+    redis:
+        image: ${REDIS_IMAGE:-valkey/valkey:9}
+        security_opt:
+            - no-new-privileges:true
+        ports:
+            - '127.0.0.1:6379:6379'
+        volumes:
+            - redis_data:/data
+        mem_limit: 256m
+        healthcheck:
+            test: ['CMD-SHELL', 'valkey-cli ping | grep -q PONG']
+            interval: 5s
+            timeout: 5s
+            retries: 12
+
+    otel-lgtm:
+        profiles: ['obs']
+        image: ${LGTM_IMAGE:-grafana/otel-lgtm:latest}
+        security_opt:
+            - no-new-privileges:true
+        ports:
+            - '127.0.0.1:3000:3000' # Grafana
+            - '127.0.0.1:4317:4317' # OTLP gRPC
+            - '127.0.0.1:4318:4318' # OTLP HTTP
+        mem_limit: 1g
+
+    toxiproxy:
+        profiles: ['chaos']
+        image: ${TOXIPROXY_IMAGE:-ghcr.io/shopify/toxiproxy:latest}
+        security_opt:
+            - no-new-privileges:true
+        ports:
+            - '127.0.0.1:8474:8474'
+        mem_limit: 128m
+
+volumes:
+    postgres_data:
+    redis_data:

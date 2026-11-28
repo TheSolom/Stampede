@@ -1,0 +1,12 @@
+.env
+node_modules/
+dist/
+build/
+.gradle/
+out/
+*.log
+.idea/
+.vscode/
+.DS_Store
+# Generated code from contracts (regenerate with: task gen)
+contracts/gen/

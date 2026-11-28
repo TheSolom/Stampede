@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package ticketing.catalog.v1;
+
+import "google/protobuf/timestamp.proto";
+import "ticketing/common/v1/common.proto";
+
+message EventPublished {
+  ticketing.common.v1.EventMetadata meta = 1;
+  string event_id = 2;
+  string name = 3;
+  string venue_id = 4;
+  google.protobuf.Timestamp starts_at = 5;
+  google.protobuf.Timestamp sale_opens_at = 6;
+}
+
+message Seat {
+  string seat_id = 1;
+  string section = 2;
+  string row = 3;
+  string number = 4;
+  ticketing.common.v1.Money price = 5;
+}
+
+message SeatMapDefined {
+  ticketing.common.v1.EventMetadata meta = 1;
+  string event_id = 2;
+  repeated Seat seats = 3;
+}

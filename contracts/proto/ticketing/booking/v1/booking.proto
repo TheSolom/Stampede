@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package ticketing.booking.v1;
+
+import "google/protobuf/timestamp.proto";
+import "ticketing/common/v1/common.proto";
+
+enum ReleaseReason {
+  RELEASE_REASON_UNSPECIFIED = 0;
+  RELEASE_REASON_HOLD_EXPIRED = 1;
+  RELEASE_REASON_PAYMENT_FAILED = 2;
+  RELEASE_REASON_USER_CANCELLED = 3;
+  RELEASE_REASON_SAGA_TIMEOUT = 4;
+}
+
+message SeatsHeld {
+  ticketing.common.v1.EventMetadata meta = 1;
+  string booking_id = 2;
+  string event_id = 3;
+  repeated string seat_ids = 4;
+  google.protobuf.Timestamp hold_expires_at = 5;
+  ticketing.common.v1.Money total = 6;
+}
+
+message SeatsReleased {
+  ticketing.common.v1.EventMetadata meta = 1;
+  string booking_id = 2;
+  string event_id = 3;
+  repeated string seat_ids = 4;
+  ReleaseReason reason = 5;
+}
+
+message BookingConfirmed {
+  ticketing.common.v1.EventMetadata meta = 1;
+  string booking_id = 2;
+  string event_id = 3;
+  repeated string seat_ids = 4;
+}
+
+message BookingCancelled {
+  ticketing.common.v1.EventMetadata meta = 1;
+  string booking_id = 2;
+  ReleaseReason reason = 3;
+}
+
+message TicketIssued {
+  ticketing.common.v1.EventMetadata meta = 1;
+  string ticket_id = 2;
+  string booking_id = 3;
+  string user_id = 4;
+  string event_id = 5;
+  repeated string seat_ids = 6;
+}

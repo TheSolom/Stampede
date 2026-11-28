@@ -1,0 +1,45 @@
+{
+    "name": "@stampede/booking",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "nest build",
+        "dev": "nest start --watch",
+        "start": "node dist/main.js",
+        "test": "vitest run",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@bufbuild/protobuf": "^2.17.0",
+        "@confluentinc/kafka-javascript": "^1.11.0",
+        "@confluentinc/schemaregistry": "^1.11.0",
+        "@nestjs/common": "^12.6.3",
+        "@nestjs/config": "^12.1.1",
+        "@nestjs/core": "^12.6.3",
+        "@nestjs/platform-express": "^12.6.3",
+        "@opentelemetry/api": "^1.10.0",
+        "@opentelemetry/auto-instrumentations-node": "^0.83.1",
+        "@opentelemetry/exporter-metrics-otlp-http": "^0.301.2",
+        "@opentelemetry/exporter-trace-otlp-http": "^0.301.2",
+        "@opentelemetry/sdk-node": "^0.301.2",
+        "cockatiel": "^4.0.0",
+        "ioredis": "^6.1.0",
+        "kysely": "^0.29.9",
+        "pg": "^8.23.1",
+        "reflect-metadata": "^0.2.2",
+        "rxjs": "^7.8.2",
+        "zod": "^4.6.7"
+    },
+    "devDependencies": {
+        "@nestjs/cli": "^12.0.15",
+        "@nestjs/testing": "^12.6.3",
+        "@pact-foundation/pact": "^17.1.4",
+        "@types/node": "^24.0.0",
+        "@types/pg": "^8.23.1",
+        "kysely-codegen": "^0.20.0",
+        "testcontainers": "^12.2.2",
+        "typescript": "^7.0.2",
+        "vitest": "^5.1.2"
+    }
+}

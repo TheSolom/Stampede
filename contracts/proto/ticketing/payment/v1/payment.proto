@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package ticketing.payment.v1;
+
+import "ticketing/common/v1/common.proto";
+
+enum FailureReason {
+  FAILURE_REASON_UNSPECIFIED = 0;
+  FAILURE_REASON_DECLINED = 1;
+  FAILURE_REASON_TIMEOUT = 2;
+  FAILURE_REASON_PROVIDER_ERROR = 3;
+  FAILURE_REASON_CIRCUIT_OPEN = 4;
+}
+
+// Commands (Booking -> Payment)
+message AuthorizePayment {
+  ticketing.common.v1.EventMetadata meta = 1;
+  string payment_id = 2; // also the provider idempotency key
+  string booking_id = 3;
+  string user_id = 4;
+  ticketing.common.v1.Money amount = 5;
+}
+
+message CapturePayment {
+  ticketing.common.v1.EventMetadata meta = 1;
+  string payment_id = 2;
+}
+
+message VoidPayment {
+  ticketing.common.v1.EventMetadata meta = 1;
+  string payment_id = 2;
+}
+
+// Used when capture already succeeded but the booking could not be confirmed.
+message RefundPayment {
+  ticketing.common.v1.EventMetadata meta = 1;
+  string payment_id = 2;
+  string reason_code = 3; // for example "HOLD_EXPIRED" or "SEAT_UNAVAILABLE"
+}
+
+// Events (Payment -> Booking and others)
+message PaymentAuthorized {
+  ticketing.common.v1.EventMetadata meta = 1;
+  string payment_id = 2;
+  string booking_id = 3;
+}
+
+message PaymentFailed {
+  ticketing.common.v1.EventMetadata meta = 1;
+  string payment_id = 2;
+  string booking_id = 3;
+  FailureReason reason = 4;
+  bool retryable = 5;
+}
+
+message PaymentCaptured {
+  ticketing.common.v1.EventMetadata meta = 1;
+  string payment_id = 2;
+  string booking_id = 3;
+  ticketing.common.v1.Money amount = 4;
+}
+
+message PaymentVoided {
+  ticketing.common.v1.EventMetadata meta = 1;
+  string payment_id = 2;
+  string booking_id = 3;
+}
+
+message PaymentRefunded {
+  ticketing.common.v1.EventMetadata meta = 1;
+  string payment_id = 2;
+  string booking_id = 3;
+  ticketing.common.v1.Money amount = 4;
+}

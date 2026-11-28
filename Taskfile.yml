@@ -1,0 +1,88 @@
+version: '3'
+
+vars:
+    COMPOSE: docker compose -f platform/compose/docker-compose.yml
+
+tasks:
+    default:
+        cmds: [task --list]
+        silent: true
+
+    gen:
+        desc: Generate TypeScript and Java from the Protobuf contracts
+        dir: contracts
+        cmds: [buf generate]
+
+    lint:
+        desc: Lint and format-check contracts, and check for breaking changes against main
+        dir: contracts
+        cmds:
+            - buf lint
+            - buf format -d --exit-code
+            - buf breaking --against ".git#branch=main,subdir=contracts"
+
+    up:
+        desc: Start core infrastructure (Kafka, Schema Registry, Kafka UI, Postgres, Redis)
+        cmds:
+            - test -f .env || cp .env.example .env
+            - '{{.COMPOSE}} --env-file .env up -d --wait'
+
+    up:obs:
+        desc: Core infrastructure plus the Grafana stack
+        cmds:
+            - test -f .env || cp .env.example .env
+            - '{{.COMPOSE}} --env-file .env --profile obs up -d --wait'
+
+    up:chaos:
+        desc: Core infrastructure, Grafana stack, and Toxiproxy
+        cmds:
+            - test -f .env || cp .env.example .env
+            - '{{.COMPOSE}} --env-file .env --profile obs --profile chaos up -d --wait'
+
+    topics:
+        desc: Create all Kafka topics with the settings from plan section 5.4
+        cmds: [./platform/kafka/create-topics.sh]
+
+    smoke:
+        desc: Phase 0 first-boot checks
+        cmds: [./platform/scripts/smoke.sh]
+
+    down:
+        desc: Stop everything and delete volumes
+        cmds:
+            - '{{.COMPOSE}} --profile obs --profile chaos down -v'
+
+    logs:
+        desc: Tail logs for a service, for example task logs SVC=kafka
+        cmds:
+            - '{{.COMPOSE}} logs -f {{.SVC}}'
+
+    psql:
+        desc: Open psql in a service database, for example task psql DB=booking
+        cmds:
+            - '{{.COMPOSE}} exec postgres psql -U postgres -d {{.DB | default "postgres"}}'
+
+    test:node:
+        desc: Run all Node tests
+        cmds: [pnpm -r --if-present test]
+
+    test:java:
+        desc: Run tests in every Java service that has been generated
+        cmds:
+            - |
+                for d in services/payment services/catalog; do
+                  [ -x "$d/gradlew" ] || continue
+                  (cd "$d" && ./gradlew test) || exit 1
+                done
+
+    test:
+        deps: [test:node, test:java]
+
+    load:
+        desc: Run a k6 scenario, for example task load SCENARIO=spike
+        cmds:
+            - 'k6 run platform/k6/{{.SCENARIO | default "steady"}}.ts'
+
+    check:
+        desc: Run the invariant checker against all service databases (built in Phase 1)
+        cmds: [pnpm --filter checker start]

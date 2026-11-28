@@ -1,0 +1,21 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "plugins": ["typescript", "unicorn", "oxc"],
+    "categories": {
+        "correctness": "error",
+        "suspicious": "warn"
+    },
+    "ignorePatterns": [
+        "**/dist/**",
+        "**/build/**",
+        "**/.gradle/**",
+        "**/node_modules/**",
+        "contracts/gen/**",
+        "**/*.java",
+        "**/*.gradle",
+        "**/*.gradle.kts",
+        "services/payment/**",
+        "services/catalog/**",
+        "libs/messaging-java/**"
+    ]
+}

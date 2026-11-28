@@ -1,0 +1,11 @@
+# One toolchain for both machines. Run `mise install` after cloning.
+# Versions here are floors, not pins: record exact versions in versions.md after the first install.
+[tools]
+node = "26"
+pnpm = "latest"
+java = "temurin-25"
+buf = "latest"
+task = "latest"
+k6 = "latest"
+lefthook = "latest"
+gitleaks = "latest"

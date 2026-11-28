@@ -1,0 +1,10 @@
+version: v2
+clean: true
+plugins:
+    # TypeScript (protobuf-es). Needs network access to buf.build for remote plugins.
+    - remote: buf.build/bufbuild/es
+      out: gen/ts
+      opt: target=ts
+    # Java classes
+    - remote: buf.build/protocolbuffers/java
+      out: gen/java

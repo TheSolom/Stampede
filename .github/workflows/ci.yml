@@ -1,0 +1,32 @@
+name: ci
+on:
+    pull_request:
+    push:
+        branches: [main]
+
+jobs:
+    contracts:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+            # Runs build, lint, format check and (on pull requests) breaking-change detection.
+            - uses: bufbuild/buf-action@v1
+              with:
+                  input: contracts
+
+    compose-smoke:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: arduino/setup-task@v3
+            - name: Boot core infrastructure
+              run: task up
+            - name: Create topics
+              run: task topics
+            - name: Smoke checks
+              run: task smoke
+            - name: Dump logs on failure
+              if: failure()
+              run: docker compose -f platform/compose/docker-compose.yml logs --no-color

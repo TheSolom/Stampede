@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package ticketing.common.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// Shared first field of every event and command.
+message EventMetadata {
+  string event_id = 1; // UUID; the inbox dedupe key
+  string correlation_id = 2; // one booking attempt, end to end
+  string causation_id = 3; // event_id of the message that caused this one
+  google.protobuf.Timestamp occurred_at = 4;
+  string producer = 5; // for example "booking"
+}
+
+message Money {
+  string currency = 1; // ISO 4217
+  int64 amount_minor = 2; // integer minor units, never floats
+}

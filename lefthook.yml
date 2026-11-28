@@ -1,0 +1,27 @@
+commit-msg:
+    commands:
+        commitlint:
+            run: pnpm exec commitlint --edit {1}
+
+pre-commit:
+    parallel: true
+    commands:
+        secrets:
+            run: gitleaks protect --staged --redact
+        check-merge-conflict:
+            run: git diff --cached --check
+        proto-lint:
+            glob: 'contracts/**/*.proto'
+            run: cd contracts && buf lint && buf format -d --exit-code
+        format:
+            glob: '*.{ts,tsx,js,mjs,cjs,mts,cts,json,css,md,yaml,yml}'
+            run: pnpm exec oxfmt --write {staged_files}
+            stage_fixed: true
+        lint:
+            glob: '*.{ts,tsx,js,mjs,cjs,mts,cts}'
+            run: pnpm exec oxlint {staged_files}
+        check-added-large-files:
+            run: node platform/scripts/git-hooks.mjs large-files {staged_files}
+        env-example:
+            run: node platform/scripts/git-hooks.mjs env-example
+            stage_fixed: true

@@ -1,0 +1,23 @@
+{
+    "$schema": "./node_modules/oxfmt/configuration_schema.json",
+    "printWidth": 100,
+    "tabWidth": 4,
+    "useTabs": false,
+    "semi": true,
+    "singleQuote": true,
+    "trailingComma": "all",
+    "ignorePatterns": [
+        "**/dist/**",
+        "**/build/**",
+        "**/.gradle/**",
+        "**/node_modules/**",
+        "contracts/gen/**",
+        "pnpm-lock.yaml",
+        "**/*.java",
+        "**/*.gradle",
+        "**/*.gradle.kts",
+        "services/payment/**",
+        "services/catalog/**",
+        "libs/messaging-java/**"
+    ]
+}

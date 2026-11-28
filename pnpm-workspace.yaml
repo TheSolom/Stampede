@@ -1,0 +1,27 @@
+packages:
+    - 'services/*'
+    - 'libs/*'
+    - 'platform/checker'
+
+allowBuilds:
+    '@confluentinc/kafka-javascript': false
+    '@scarf/scarf': false
+    'cpu-features': false
+    'esbuild': true
+    'lefthook': true
+    'protobufjs': true
+    'ssh2': false
+minimumReleaseAgeExclude:
+    - '@commitlint/cli@21.3.0'
+    - '@commitlint/config-conventional@21.3.0'
+    - '@commitlint/config-validator@21.3.0'
+    - '@commitlint/ensure@21.3.0'
+    - '@commitlint/format@21.3.0'
+    - '@commitlint/is-ignored@21.3.0'
+    - '@commitlint/lint@21.3.0'
+    - '@commitlint/load@21.3.0'
+    - '@commitlint/parse@21.3.0'
+    - '@commitlint/read@21.3.0'
+    - '@commitlint/resolve-extends@21.3.0'
+    - '@commitlint/rules@21.3.0'
+    - '@commitlint/types@21.3.0'
