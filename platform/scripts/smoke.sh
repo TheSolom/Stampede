@@ -21,7 +21,7 @@ if [ "$dbs" = "3" ]; then pass "service databases exist"; else bad "service data
 if $COMPOSE exec -T redis valkey-cli ping 2> /dev/null | grep -q PONG; then
   pass "redis answers"; else bad "redis answers"; fi
 
-if $COMPOSE exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list 2> /dev/null | grep -q 'booking.seat.held.v1'; then
+if $COMPOSE exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list 2> /dev/null | grep -q 'booking--seat-held-v1'; then
   pass "topics created (run: task topics)"; else bad "topics created (run: task topics)"; fi
 
 exit $fail

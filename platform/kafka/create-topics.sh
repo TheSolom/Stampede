@@ -21,25 +21,25 @@ FOREVER=-1           # event topics: replayable from offset zero (invariant I6)
 SEVEN_DAYS=604800000 # command topics
 
 # Catalog events
-create catalog.event.published.v1        3 $FOREVER
-create catalog.event.seat-map-defined.v1 3 $FOREVER
+create catalog--event-published-v1        3 $FOREVER
+create catalog--event-seat-map-defined-v1 3 $FOREVER
 
 # Booking events
-create booking.seat.held.v1              6 $FOREVER
-create booking.seat.released.v1          6 $FOREVER
-create booking.booking.confirmed.v1      6 $FOREVER
-create booking.booking.cancelled.v1      6 $FOREVER
-create booking.ticket.issued.v1          6 $FOREVER
+create booking--seat-held-v1              6 $FOREVER
+create booking--seat-released-v1          6 $FOREVER
+create booking--booking-confirmed-v1      6 $FOREVER
+create booking--booking-cancelled-v1      6 $FOREVER
+create booking--ticket-issued-v1          6 $FOREVER
 
 # Payment commands (Booking -> Payment)
-create payment.command.authorize.v1      3 $SEVEN_DAYS
-create payment.command.capture.v1        3 $SEVEN_DAYS
-create payment.command.void.v1           3 $SEVEN_DAYS
-create payment.command.refund.v1         3 $SEVEN_DAYS
+create payment--command-authorize-v1      3 $SEVEN_DAYS
+create payment--command-capture-v1        3 $SEVEN_DAYS
+create payment--command-void-v1           3 $SEVEN_DAYS
+create payment--command-refund-v1         3 $SEVEN_DAYS
 
 # Payment events (Payment -> Booking)
-create payment.payment.authorized.v1     3 $FOREVER
-create payment.payment.failed.v1         3 $FOREVER
-create payment.payment.captured.v1       3 $FOREVER
-create payment.payment.voided.v1         3 $FOREVER
-create payment.payment.refunded.v1       3 $FOREVER
+create payment--payment-authorized-v1     3 $FOREVER
+create payment--payment-failed-v1         3 $FOREVER
+create payment--payment-captured-v1       3 $FOREVER
+create payment--payment-voided-v1         3 $FOREVER
+create payment--payment-refunded-v1       3 $FOREVER
