@@ -1,7 +1,7 @@
 # Problem statement
 
 Project: Stampede (domain: high-demand ticketing; confirmed 2026-11-28)
-Owners: Builder A = Islam (gateway, booking; NestJS) | Builder B = Abdo, add name (payment, catalog; Java)
+Owners: Islam = Islam (gateway, booking; NestJS) | Abdo = Abdo, add name (payment, catalog; Java)
 Last updated: 2026-11-28
 
 ## Scenario
@@ -61,7 +61,7 @@ minimal live seat-map page, mobile apps, multi-region deployment, a polished fro
 | --------------------------------------------------------------------------------------------------------- | --------------------------------- |
 | Domain: ticketing (alternatives considered: ride dispatch, wallet ledger)                                 | Confirmed 2026-11-28              |
 | Project name: Stampede                                                                                    | Confirmed 2026-11-28              |
-| Language split: Builder A on NestJS, Builder B on Java                                                    | Confirmed                         |
+| Language split: Islam on NestJS, Abdo on Java                                                             | Confirmed                         |
 | Service ownership: A = gateway + booking, B = payment + catalog (B also owns checker, k6, Debezium setup) | Proposed, confirm in session      |
 | Repo layout: one monorepo                                                                                 | Proposed (ADR-0009)               |
 | Generated code: gitignored, generated in CI and locally                                                   | Proposed                          |

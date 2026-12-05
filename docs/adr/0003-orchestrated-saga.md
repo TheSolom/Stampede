@@ -26,6 +26,6 @@ transaction together with its outbox row and an optimistic version check.
 ## Consequences
 
 - Easier: one place to read the whole flow, deterministic tests per transition, clear compensation logic.
-- Harder: Booking carries the most intricate code (a risk for Builder A's workload); stale or out-of-order events
+- Harder: Booking carries the most intricate code (a risk for Islam's workload); stale or out-of-order events
   must be ignored by checking the current state.
 - Validate by: an automated test for each failure path in the event storm.

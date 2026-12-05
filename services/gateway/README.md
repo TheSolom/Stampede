@@ -1,4 +1,4 @@
-# gateway (NestJS, Builder A)
+# gateway (NestJS, Islam)
 
 Public API, stub JWT auth, rate limiting, the virtual waiting room, and the live seat map over SSE.
 Phase 0: generate with `pnpm dlx @nestjs/cli@latest new gateway --package-manager pnpm --skip-git` from `services/`,

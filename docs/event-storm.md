@@ -94,7 +94,7 @@ I2 can be violated. HoldExpired is not a separate event: it is SeatsReleased wit
 - A hot partition for the sale-open event if seat events are keyed only by event_id (see question 3).
 - Payment retries must never create a second authorization: the payment_id doubles as the provider idempotency key.
 - Saga deadline versus hold TTL ordering is easy to get wrong; it is encoded as a business rule and tested.
-- Booking owns the saga and the waiting-room load lives in Gateway: both are Builder A. Revisit the split after Phase 2.
+- Booking owns the saga and the waiting-room load lives in Gateway: both are Islam. Revisit the split after Phase 2.
 
 ## Open design questions and proposed answers
 

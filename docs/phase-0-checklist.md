@@ -30,7 +30,7 @@ round-tripping between a NestJS service and a Java service. Exit criteria are at
 
 Do these in parallel after the setup above works.
 
-### Builder A: NestJS services (gateway and booking)
+### Islam: NestJS services (gateway and booking)
 
 ```bash
 cd services
@@ -45,7 +45,7 @@ cd ..
 - [ ] Wire OpenTelemetry to `http://localhost:4318` and confirm a trace for `/health` appears in Grafana.
 - [ ] Generate TypeScript from the contracts (`task gen`) and import `EventPublished` in `booking`.
 
-### Builder B: Spring Boot services (payment and catalog)
+### Abdo: Spring Boot services (payment and catalog)
 
 Generate each project from start.spring.io (web UI is fine): Gradle with Kotlin DSL, Java 25, the latest
 Spring Boot 4.2.x, then add these dependencies: Spring Web, Actuator, Spring for Apache Kafka, Spring Data JPA,
