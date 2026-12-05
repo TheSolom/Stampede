@@ -19,7 +19,7 @@ tasks:
         cmds:
             - buf lint
             - buf format -d --exit-code
-            - buf breaking --against ".git#branch=main,subdir=contracts"
+            - buf breaking --against "../.git#branch=main,subdir=contracts"
 
     up:
         desc: Start core infrastructure (Kafka, Schema Registry, Kafka UI, Postgres, Redis)
