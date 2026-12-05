@@ -41,11 +41,15 @@ tasks:
 
     topics:
         desc: Create all Kafka topics with the settings from plan section 5.4
-        cmds: [./platform/kafka/create-topics.sh]
+        env:
+            MSYS_NO_PATHCONV: '1'
+        cmds: [sh ./platform/kafka/create-topics.sh]
 
     smoke:
         desc: Phase 0 first-boot checks
-        cmds: [./platform/scripts/smoke.sh]
+        env:
+            MSYS_NO_PATHCONV: '1'
+        cmds: [sh ./platform/scripts/smoke.sh]
 
     down:
         desc: Stop everything and delete volumes
