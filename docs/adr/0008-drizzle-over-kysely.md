@@ -22,9 +22,10 @@ those mechanics harder to reason about and test.
 
 ## Decision
 
-Use Drizzle (`drizzle-orm` over `pg` via `drizzle-orm/node-postgres`, with `drizzle-kit` for migrations) across all
-Node-side Postgres packages (`services/booking`, `libs/messaging-node`, and `platform/checker`). Decided by Islam on
-2026-12-07; Kysely was removed in favor of Drizzle's schema-as-code workflow and zero-codegen type inference.
+Use Drizzle (`drizzle-orm` over `pg` via `drizzle-orm/node-postgres`, with `drizzle-kit` for migrations and
+`@nestjs/drizzle` for NestJS DI wiring in `services/booking`) across all Node-side Postgres packages (`services/booking`,
+`libs/messaging-node`, and `platform/checker`). Decided by Islam on 2026-12-07; Kysely was removed in favor of
+Drizzle's schema-as-code workflow and zero-codegen type inference.
 
 ## Consequences
 
