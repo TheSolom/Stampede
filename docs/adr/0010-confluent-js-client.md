@@ -1,7 +1,7 @@
 # ADR-0010: Confluent JS Kafka client instead of Nest's built-in Kafka transport
 
-Status: proposed
-Date: 2026-11-28
+Status: accepted
+Date: 2026-12-07
 Deciders: Islam and Abdo (confirm together)
 
 ## Context

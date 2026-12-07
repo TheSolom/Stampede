@@ -1,7 +1,7 @@
 # ADR-0002: Protobuf plus Schema Registry, typed per-topic messages
 
-Status: proposed
-Date: 2026-11-28
+Status: accepted
+Date: 2026-12-07
 Deciders: Islam and Abdo (confirm together)
 
 ## Context
