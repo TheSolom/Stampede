@@ -24,8 +24,8 @@
         "@opentelemetry/exporter-trace-otlp-http": "^0.301.2",
         "@opentelemetry/sdk-node": "^0.301.2",
         "cockatiel": "^4.0.0",
+        "drizzle-orm": "^0.45.4",
         "ioredis": "^6.1.0",
-        "kysely": "^0.29.9",
         "pg": "^8.23.1",
         "reflect-metadata": "^0.2.2",
         "rxjs": "^7.8.2",
@@ -37,7 +37,7 @@
         "@pact-foundation/pact": "^17.1.4",
         "@types/node": "^24.0.0",
         "@types/pg": "^8.23.1",
-        "kysely-codegen": "^0.20.0",
+        "drizzle-kit": "^0.31.11",
         "testcontainers": "^12.2.2",
         "typescript": "^7.0.2",
         "vitest": "^5.1.2"
