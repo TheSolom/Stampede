@@ -2,6 +2,7 @@ packages:
     - 'services/*'
     - 'libs/*'
     - 'platform/checker'
+    - 'platform/k6'
 
 allowBuilds:
     '@confluentinc/kafka-javascript': false
