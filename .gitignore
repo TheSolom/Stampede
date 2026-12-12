@@ -10,3 +10,5 @@ out/
 .DS_Store
 # Generated code from contracts (regenerate with: task gen)
 contracts/gen/
+# Generated k6 bundles (regenerate with: task load:build)
+platform/k6/dist/

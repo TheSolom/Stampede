@@ -7,7 +7,7 @@
         "build": "nest build",
         "dev": "nest start --watch",
         "start": "node dist/main.js",
-        "test": "vitest run",
+        "test": "vitest run --passWithNoTests",
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {

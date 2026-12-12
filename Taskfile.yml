@@ -25,6 +25,7 @@ tasks:
         desc: Start core infrastructure (Kafka, Schema Registry, Kafka UI, Postgres, Redis)
         cmds:
             - test -f .env || cp .env.example .env
+            - test -f services/booking-naive/.env || cp services/booking-naive/.env.example services/booking-naive/.env
             - '{{.COMPOSE}} --env-file .env up -d --wait'
 
     up:obs:
@@ -82,11 +83,22 @@ tasks:
     test:
         deps: [test:node, test:java]
 
+    load:build:
+        desc: Bundle the k6 TypeScript scenarios into executable JS
+        cmds: [pnpm --filter k6 build]
+
     load:
         desc: Run a k6 scenario, for example task load SCENARIO=spike
+        deps: [load:build]
         cmds:
-            - 'k6 run platform/k6/{{.SCENARIO | default "steady"}}.ts'
+            - 'k6 run platform/k6/dist/{{.SCENARIO | default "steady"}}.js'
+
+    db:reset:
+        desc: Truncate the local booking database before a benchmark run
+        dotenv: ['services/booking-naive/.env']
+        cmds: [node platform/scripts/reset-booking-db.mjs]
 
     check:
         desc: Run the invariant checker against all service databases (built in Phase 1)
+        dotenv: ['services/booking-naive/.env']
         cmds: [pnpm --filter checker start]

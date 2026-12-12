@@ -1,0 +1,14 @@
+{
+    "name": "k6",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "esbuild src/*.ts --bundle --format=esm --platform=neutral --external:k6 --external:k6/* --outdir=dist",
+        "typecheck": "tsc --noEmit"
+    },
+    "devDependencies": {
+        "esbuild": "^0.28.2",
+        "typescript": "^7.0.2"
+    }
+}
